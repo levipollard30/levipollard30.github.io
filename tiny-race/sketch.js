@@ -3,8 +3,16 @@ let startY = 50;
 let yStep = 60;
 let finishX = 560;
 
+function drawObstacles(x, y) {
+  triangle(x, y, 40, 20);
+  circle(x + 4, y + 9, 15);
+}
+
+
 function setup() {
   createCanvas(600, startY + yStep * racerXs.length);
+drawObstacles(30, 40)
+drawObstacles(100, 50)
 }
 
 function draw() {
