@@ -1,2 +1,50 @@
+body {
+    background-color: greenyellow;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: darkgreen;
+}
+
+h2 {
+    color: green;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    background-color: green;
+    color: white;
+    padding: 10px;
+    text-decoration: none
+}
+
+nav a:hover {
+    background-color: darkgreen;
+}
+
+main {
+    background-color: white;
+    padding: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    margin: auto;
+    border: 3px solid green;
+}
 
 
