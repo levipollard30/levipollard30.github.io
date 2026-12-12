@@ -1,3 +1,4 @@
+
 body {
     background-color: greenyellow;
     font-family: Arial, sans-serif;
@@ -24,7 +25,7 @@ nav a {
     background-color: green;
     color: white;
     padding: 10px;
-    text-decoration: none
+    text-decoration: none;
 }
 
 nav a:hover {
@@ -47,4 +48,39 @@ img {
     border: 3px solid green;
 }
 
+.subtitle {
+    text-align: center;
+    color: darkgreen;
+    font-size: 18px;
+}
 
+
+.about {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.explore {
+    background-color: white;
+    padding: 20px;
+}
+
+.explore-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.explore-card {
+    background-color: #e3f0e4;
+    padding: 20px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.explore-card a {
+    color: darkgreen;
+    font-weight: bold;
+}
