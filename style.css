@@ -1,17 +1,10 @@
 
 body {
-    background-color: greenyellow;
-    font-family: Arial, sans-serif;
     margin: 20px;
     color: #222222;
 }
 
-header {
-    background-color: #e3f0e4;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 4px solid darkgreen;
-}
+
 
 h1 {
     text-align: center;
@@ -20,7 +13,6 @@ h1 {
 }
 
 h2 {
-    color: darkgreen;
     border-bottom: 2px solid green;
     padding-bottom: 8px;
     margin-top: 30px;
@@ -48,25 +40,17 @@ nav {
 }
 
 nav a {
-    background-color: green;
     color: white;
     padding: 12px 18px;
-    text-decoration: none;
-    font-weight: bold;
-    border: 2px solid darkgreen;
-    transition: background-color 0.3s;
 }
 
-nav a:hover {
-    background-color: darkgreen;
-}
 
 main {
     background-color: white;
     padding: 30px;
     max-width: 1000px;
     margin: 0 auto;
-    border: 2px solid darkgreen;
+   
 }
 
 p {
@@ -76,17 +60,16 @@ p {
 }
 
 .hero {
-    background-color: #e3f0e4;
-    padding: 25px;
+  
     text-align: center;
     margin-bottom: 20px;
-    border: 2px solid green;
+   
 }
 
 .about {
     background-color: white;
     padding: 20px;
-    margin-bottom: 20px;
+  
 }
 
 .explore {
@@ -103,20 +86,17 @@ p {
 }
 
 .explore-card {
-    background-color: #e3f0e4;
-    padding: 20px;
     flex: 1;
     min-width: 200px;
     border: 2px solid green;
 }
 
 .explore-card a {
-    color: darkgreen;
     font-weight: bold;
 }
 
 .explore-card a:hover {
-    color: green;
+   
 }
 
 img {
@@ -124,7 +104,6 @@ img {
     max-width: 100%;
     height: auto;
     margin: 20px auto;
-    border: 3px solid green;
 }
 
 @media screen and (max-width: 600px) {

@@ -100,20 +100,7 @@ function drawLabel(message, x, y, size, color) {
     ctx.fillText(message, x, y);
 }
 
-/*
- * Draws one shot from the shot history.
- */
-function drawShot(shot, index) {
-    let level = getPowerLevel(shot.power);
 
-    drawLabel(
-        "Shot " + (index + 1) + ": " + level,
-        650,
-        105 + index * 25,
-        16,
-        "white"
-    );
-}
 
 // Starts aiming when the player clicks
 canvas.addEventListener("mousedown", (e) => {
@@ -155,7 +142,7 @@ window.addEventListener("mouseup", () => {
     dragging = false;
 });
 
-// Keyboard controls
+
 window.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
 
@@ -312,9 +299,6 @@ function draw() {
     }
 
     drawLabel("Green: " + greenNames[greenCondition], 20, 90, 20, "white");
-
-    // Display shot history
-    drawLabel("Shot History", 650, 75, 18, "white");
 
     // Loop through the shot history array
     let start = shotHistory.length - 10;
