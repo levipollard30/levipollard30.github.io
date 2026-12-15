@@ -2,7 +2,7 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
-// This makes the golf ball and stores its position, size, and speed
+// This makes the golf ball and stores where it is, the speed, and how big it is
 const ball = {
     x: 100,
     y: 250,
@@ -11,14 +11,14 @@ const ball = {
     vy: 0
 };
 
-// This makes the hole
+// This maeks the hole
 const hole = {
     x: 700,
     y: 250,
     radius: 15
 };
 
-// Game variables
+// variable for the gamd
 let strokes = 0;
 let dragging = false;
 let dragX = 0;
@@ -26,16 +26,16 @@ let dragY = 0;
 let gameWon = false;
 let bestScore = 0;
 
-// Stores information about every shot
-let shotHistory = [];
 
-// Different green conditions
+
+// Depending on the condition of green it changes how slow the b all slows dowm
 const greenNames = ["Normal", "Slow", "Fast"];
-const greenFriction = [0.985, 0.97, 0.995];
+const greenFriction = [0.995, 0.99, 0.998];
 let greenCondition = 0;
 
 /*
- * Creates a random location for the hole.
+ *every reset and new hole it changes where the hoel goes. 
+ i used AI just for making it so that the hole didnt go right next to the ball
  */
 function randomizeHole() {
     do {
@@ -73,6 +73,7 @@ randomizeHole();
 
 /*
  * Calculates how fast the ball is moving.
+I used AI as i did not knownhow to form this equation
  */
 function speed() {
     return Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
@@ -92,17 +93,16 @@ function getPowerLevel(power) {
 }
 
 /*
- * Draws text in different places and sizes.
+ * Draws text in the canvas
  */
 function drawLabel(message, x, y, size, color) {
     ctx.fillStyle = color;
-    ctx.font = size + "px Arial";
     ctx.fillText(message, x, y);
 }
 
 
 
-// Starts aiming when the player clicks
+// When player starts to hold down on mouse it starts to aim
 canvas.addEventListener("mousedown", (e) => {
     if (speed() < 0.05 && !gameWon) {
         dragging = true;
@@ -132,7 +132,8 @@ window.addEventListener("mouseup", () => {
 
     strokes++;
 
-    // Saves information about the shot
+    //Saves information about the shot
+    
     shotHistory.push({
         power: Math.round(speed()),
         x: Math.round(ball.x),
@@ -216,7 +217,9 @@ function update() {
         ball.vy *= -0.8;
     }
 
-    // Check if the ball has entered the hole
+    /* Check if the ball has entered the hole
+    *I used AI ad i ws not sure how to detect the ball enteruing the hole
+    */
     const dx = hole.x - ball.x;
     const dy = hole.y - ball.y;
 
@@ -289,7 +292,7 @@ function draw() {
         ctx.fill();
     }
 
-    // Display score information
+    // show the score
     drawLabel("Strokes: " + strokes, 20, 30, 20, "white");
 
     if (bestScore === 0) {
@@ -300,18 +303,8 @@ function draw() {
 
     drawLabel("Green: " + greenNames[greenCondition], 20, 90, 20, "white");
 
-    // Loop through the shot history array
-    let start = shotHistory.length - 10;
-
-    if (start < 0) {
-        start = 0;
-    }
-
-    for (let i = start; i < shotHistory.length; i++) {
-        drawShot(shotHistory[i], i - start);
-    }
-
-    // Display instructions
+    
+//Show the instructios
     drawLabel("R: Restart", 20, 450, 16, "white");
     drawLabel("C: Change Green", 150, 450, 16, "white");
     drawLabel("U: Remove Last Shot", 350, 450, 16, "white");
@@ -323,7 +316,7 @@ function draw() {
     }
 }
 
-// The main game loop
+// Main loop for the game
 function gameLoop() {
     update();
     draw();
